@@ -10,15 +10,15 @@
 
 const GH_HANDLE = "1Rae493";
 
-const AUTHOR_NAME = "1Rae493";
+const AUTHOR_NAME = "云澈";
 
 export const SITE = {
   /** 左上角品牌名 */
   brand: "NEXUS",
   /** 站点标题（浏览器标签） */
-  title: "1Rae493的技术空间 · NEXUS",
+  title: "云澈的技术空间 · NEXUS",
   /** SEO 描述 */
-  description: "1Rae493的个人博客 —— 全栈开发、AI 应用、开源与硬件的赛博笔记。",
+  description: "云澈的个人博客 —— 全栈开发、AI 应用、开源与硬件的赛博笔记。",
 
   author: {
     name: AUTHOR_NAME,

@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "hello-nexus",
+    "title": "用 GitHub 当 CMS：这个博客的全部技术栈",
+    "date": "2026-11-28",
+    "tags": ["前端", "GitHub Pages", "架构"],
+    "excerpt": "没有数据库、没有构建步骤、没有服务器：推送到 main 就发布。拆解这个站点的四层结构，以及为什么我放弃了静态站点生成器。",
+    "kind": "ARCH",
+    "readingTime": 7
+  },
+  {
+    "slug": "css-design-tokens",
+    "title": "用 Token 思考界面，而不是像素",
+    "date": "2026-10-17",
+    "tags": ["CSS", "设计系统", "前端"],
+    "excerpt": "当样式表里出现第 400 个 margin: 13px，这个项目就已经改不动了。一层很薄的 token，如何把界面从手调变成可计算。",
+    "kind": "CSS",
+    "readingTime": 6
+  },
+  {
+    "slug": "rag-engineering-notes",
+    "title": "RAG 工程化踩过的三个坑",
+    "date": "2026-09-05",
+    "tags": ["AI", "RAG", "后端"],
+    "excerpt": "模型换了三次、架构推翻两次之后，我留下三个最贵的教训：结构感知切分、混合召回加重排、以及先建评测集再写代码。",
+    "kind": "AI",
+    "readingTime": 8
+  },
+  {
+    "slug": "rust-log-pipeline",
+    "title": "用 Rust 写一个能扛住十万行每秒的日志管道",
+    "date": "2026-07-22",
+    "tags": ["Rust", "性能", "可观测性"],
+    "excerpt": "从 Python 的 8000 行/秒到 Rust 的 12 万行/秒：有界队列、背压、零拷贝解析，以及哪些代价是你必须接受的。",
+    "kind": "RUST",
+    "readingTime": 9
+  }
+]

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>1Rae493的技术空间 · NEXUS</title>
+<meta name="description" content="1Rae493的个人博客 —— 全栈开发、AI 应用、开源与硬件的赛博笔记。" />
+<meta name="theme-color" content="#05070d" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="1Rae493的技术空间 · NEXUS" />
+<meta property="og:description" content="写代码、拆设备、记录思考。一个用 Markdown + GitHub Pages 搭起来的数字花园。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Cpath d='M10 23V9l12 14V9' stroke='url(%23g)' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="返回首页">
+      <span class="brand__mark">N</span>
+      <span class="brand__text">NEXUS<span style="color:var(--txt-mute)">/</span>BLOG</span>
+      <span class="brand__dot" aria-hidden="true"></span>
+    </a>
+
+    <nav class="nav__links" aria-label="主导航">
+      <a class="nav__link" href="#about">关于</a>
+      <a class="nav__link" href="#posts">文章</a>
+      <a class="nav__link" href="#skills">技能</a>
+      <a class="nav__link" href="#journey">经历</a>
+      <a class="nav__link" href="#contact">联系</a>
+    </nav>
+
+    <div class="nav__right">
+      <button class="gh-user" id="gh-user" type="button" title="已通过 GitHub 授权登录，点击退出">
+        <img id="gh-avatar" alt="" src="" />
+        <span class="gh-user__name" id="gh-name">GitHub</span>
+        <span class="gh-user__dot" aria-hidden="true"></span>
+      </button>
+      <button class="btn btn--ghost btn--sm" id="gh-login" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+        登录
+      </button>
+      <a class="btn btn--ghost btn--sm" href="admin.html" title="凭 GitHub 授权发布文章">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        写文章
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="badge"><span class="badge__dot" aria-hidden="true"></span>SYSTEM ONLINE</span>
+
+        <h1 class="hero__title">
+          <span class="grad-text" id="author-name">1Rae493</span>
+          <small id="author-kicker">PERSONAL BLOG / 2026</small>
+        </h1>
+
+        <p class="hero__role mono">
+          <span style="color:var(--txt-mute)">&gt;</span>
+          <span id="typed-role">全栈开发工程师</span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero__bio" id="author-bio">
+          写代码、拆设备、记录思考。研究如何把复杂系统做得像呼吸一样自然，也喜欢把技术讲成人话。
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#posts">
+            阅读文章
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn--ghost" id="hero-github" href="https://github.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>
+            GitHub
+          </a>
+        </div>
+
+        <div class="hero__stats" id="stats"></div>
+      </div>
+
+      <div class="term" id="term">
+        <div class="term__bar">
+          <span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term__title">yunche@nexus — ~/profile</span>
+        </div>
+        <div class="term__body">
+          <span class="ln"><span class="tok-cmd">$</span> whoami</span>
+          <span class="ln"><span class="tok-str">"全栈工程师 / 独立开发 / 长期主义"</span></span>
+          <span class="ln"><span class="tok-cmd">$</span> cat stack.json</span>
+          <span class="ln">{</span>
+          <span class="ln">  <span class="tok-key">"frontend"</span>: [<span class="tok-str">"react"</span>, <span class="tok-str">"typescript"</span>, <span class="tok-str">"vite"</span>],</span>
+          <span class="ln">  <span class="tok-key">"backend"</span>:  [<span class="tok-str">"node"</span>, <span class="tok-str">"rust"</span>, <span class="tok-str">"postgres"</span>],</span>
+          <span class="ln">  <span class="tok-key">"infra"</span>:    [<span class="tok-str">"docker"</span>, <span class="tok-str">"k8s"</span>, <span class="tok-str">"actions"</span>]</span>
+          <span class="ln">}</span>
+          <span class="ln"><span class="tok-cmd">$</span> curl -s /status</span>
+          <span class="ln"><span class="tok-ok">✓</span> status: <span class="tok-acc">available for collaboration</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track" id="ticker"></div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__eyebrow">01 / ABOUT</div>
+        <h2 class="sec-head__title">关于这个人和这个站点</h2>
+        <p class="sec-head__desc">一个把工程当手艺的开发者。相信可维护性、清晰的边界，以及写给自己看的文档。</p>
+      </div>
+
+      <div class="about">
+        <div class="about__text panel panel--pad reveal">
+          <p>你好，我是<strong>1Rae493</strong>。白天写业务代码，晚上写点<strong>没人要求我写</strong>的东西 —— 自建的监控面板、能跑在树莓派上的小服务、以及这个博客。</p>
+          <p>我的技术栈围绕 <span class="hl">TypeScript</span> 与 <span class="hl">Node.js</span> 展开，近两年把大量时间投在 <span class="hl">LLM 应用</span> 与 <span class="hl">Rust</span> 上。我喜欢的东西有一个共同点：<strong>把复杂度藏起来，把掌控感留给人。</strong></p>
+          <p>这个站点没有数据库、没有构建流水线：文章就是仓库里的 Markdown 文件，推送即发布。整站由 GitHub Pages 托管，登录与发文直接走 <strong>GitHub 官方网页授权</strong>，不需要再记一个密码。</p>
+          <p style="color:var(--txt-mute);font-size:13.5px;font-family:var(--mono)">// 这里的文字、数字、链接都可以在 assets/js/config.js 里改。</p>
+        </div>
+
+        <div class="facts reveal">
+          <div class="fact">
+            <span class="fact__icon">📍</span>
+            <div><div class="fact__k">Location</div><div class="fact__v" id="fact-location">中国 · 杭州</div></div>
+          </div>
+          <div class="fact">
+            <span class="fact__icon">💼</span>
+            <div><div class="fact__k">Focus</div><div class="fact__v">Web 全栈 · AI 工程化</div></div>
+          </div>
+          <div class="fact">
+            <span class="fact__icon">⌨️</span>
+            <div><div class="fact__k">Editor</div><div class="fact__v">Neovim + 一把 65 配列</div></div>
+          </div>
+          <div class="fact">
+            <span class="fact__icon">🌱</span>
+            <div><div class="fact__k">Now</div><div class="fact__v">在写一个 Rust 的日志管道</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= POSTS ================= -->
+  <section class="section section--tight" id="posts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__eyebrow">02 / WRITING</div>
+        <h2 class="sec-head__title">最近在写的东西</h2>
+        <p class="sec-head__desc">关于工程实践、系统设计与折腾记录的笔记。全部是 Markdown 原文，可以随时被你自己接管。</p>
+      </div>
+
+      <div class="posts__bar reveal">
+        <div class="chips" id="chips"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="搜索标题 / 标签…" aria-label="搜索文章" />
+        </div>
+      </div>
+
+      <div class="posts" id="post-list">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__eyebrow">03 / TOOLKIT</div>
+        <h2 class="sec-head__title">手上的工具</h2>
+        <p class="sec-head__desc">不追求全都会，只追求关键路径上不留黑盒。</p>
+      </div>
+
+      <div class="skills">
+        <div class="panel panel--pad skill reveal">
+          <div class="skill__head">
+            <span class="skill__ico">◈</span>
+            <div><div class="skill__name">前端工程</div><div class="skill__sub">Interface &amp; Motion</div></div>
+          </div>
+          <div class="bar"><div class="bar__top"><span>TypeScript / React</span><span>92%</span></div><div class="bar__track"><div class="bar__fill" style="--w:92%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>CSS 架构 / 设计系统</span><span>88%</span></div><div class="bar__track"><div class="bar__fill" style="--w:88%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>性能优化 / 可访问性</span><span>80%</span></div><div class="bar__track"><div class="bar__fill" style="--w:80%"></div></div></div>
+        </div>
+
+        <div class="panel panel--pad skill reveal">
+          <div class="skill__head">
+            <span class="skill__ico">⬡</span>
+            <div><div class="skill__name">后端与数据</div><div class="skill__sub">Services &amp; Storage</div></div>
+          </div>
+          <div class="bar"><div class="bar__top"><span>Node.js / API 设计</span><span>90%</span></div><div class="bar__track"><div class="bar__fill" style="--w:90%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>PostgreSQL / Redis</span><span>82%</span></div><div class="bar__track"><div class="bar__fill" style="--w:82%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>Rust</span><span>68%</span></div><div class="bar__track"><div class="bar__fill" style="--w:68%"></div></div></div>
+        </div>
+
+        <div class="panel panel--pad skill reveal">
+          <div class="skill__head">
+            <span class="skill__ico">◉</span>
+            <div><div class="skill__name">云原生与自动化</div><div class="skill__sub">Ship &amp; Operate</div></div>
+          </div>
+          <div class="bar"><div class="bar__top"><span>Docker / Compose</span><span>88%</span></div><div class="bar__track"><div class="bar__fill" style="--w:88%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>CI/CD · GitHub Actions</span><span>85%</span></div><div class="bar__track"><div class="bar__fill" style="--w:85%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>Kubernetes / 可观测性</span><span>65%</span></div><div class="bar__track"><div class="bar__fill" style="--w:65%"></div></div></div>
+        </div>
+
+        <div class="panel panel--pad skill reveal">
+          <div class="skill__head">
+            <span class="skill__ico">✦</span>
+            <div><div class="skill__name">AI 应用</div><div class="skill__sub">LLM &amp; Retrieval</div></div>
+          </div>
+          <div class="bar"><div class="bar__top"><span>Prompt / Agent 编排</span><span>86%</span></div><div class="bar__track"><div class="bar__fill" style="--w:86%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>RAG / 向量检索</span><span>78%</span></div><div class="bar__track"><div class="bar__fill" style="--w:78%"></div></div></div>
+          <div class="bar"><div class="bar__top"><span>模型评测与成本控制</span><span>72%</span></div><div class="bar__track"><div class="bar__fill" style="--w:72%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section class="section" id="journey">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__eyebrow">04 / TIMELINE</div>
+        <h2 class="sec-head__title">一条不太直的路线</h2>
+        <p class="sec-head__desc">从写脚本偷懒开始，一路走到带团队做系统。</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-item__date">2026 — NOW</div>
+          <h3 class="tl-item__title">独立开发者 · 自由职业</h3>
+          <div class="tl-item__org">Self-employed</div>
+          <p class="tl-item__desc">专注做小体量但高完成度的产品：把 LLM 塞进真实工作流，同时维护几个开源库。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-item__date">2023 — 2026</div>
+          <h3 class="tl-item__title">高级前端 / 全栈工程师</h3>
+          <div class="tl-item__org">某电商平台 · 交易中台</div>
+          <p class="tl-item__desc">负责商家端交易链路与设计系统，把首屏加载从 3.2s 压到 1.1s，顺手建了组件库与发布流水线。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-item__date">2021 — 2023</div>
+          <h3 class="tl-item__title">后端工程师</h3>
+          <div class="tl-item__org">某 SaaS 创业公司</div>
+          <p class="tl-item__desc">从零搭起 Node.js 服务集群与多租户权限模型，第一次体会到「边界比功能更难设计」。</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-item__date">2019 — 2021</div>
+          <h3 class="tl-item__title">第一次写博客</h3>
+          <div class="tl-item__org">WordPress → 静态站</div>
+          <p class="tl-item__desc">为了记住踩过的坑，开始写笔记。后来拆掉数据库，改成 Markdown + Git，一直用到现在。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>有想法，或者只是路过</h2>
+        <p>不管是合作、提问，还是指出我文章里的错误 —— 都欢迎来信。我通常会在 48 小时内回复。</p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" id="cta-email" href="mailto:hello@example.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            发邮件给我
+          </a>
+          <a class="btn btn--ghost" id="cta-github" href="https://github.com" target="_blank" rel="noopener noreferrer">在 GitHub 上看看</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <span class="mono" style="color:var(--txt-dim)">© <span id="year">2026</span> <span id="foot-name">1Rae493</span></span>
+      <span style="margin-left:10px;color:var(--txt-mute)">· Built with Markdown · GitHub Pages</span>
+    </div>
+    <div class="footer__socials" id="socials"></div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>
